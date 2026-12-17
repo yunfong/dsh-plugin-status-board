@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Retargeted to the DSH 0.3.x line (verified against 0.3.0-rc.2).** On DSH 0.3.x the
+  plugin was rejected before it loaded: the `@deepseek-ai/dsh-api-session-controller`
+  and `@deepseek-ai/dsh-client-locale` peers declared `^0.2.0-rc.2`, which the
+  harness's version gate (`semver.satisfies(runtimeVersion, range, { includePrerelease:
+  true })`) does not accept for runtime `0.3.0-rc.2`. Both peers now declare
+  `^0.3.0-rc.2`, and react/react-dom move to `^19.3.1` (peer and dev) with
+  `@types/react` and `@types/react-dom` at `~19.3`, matching the harness's React 19.3
+  client runtime — DSH no longer supports React 18. Nothing observable changes in the
+  Harness UI: every surface the plugin consumes (the session-list projection and its
+  statuses, `useSessionStatus` with `pendingInteraction`, the `sidebar.toggle.badge`,
+  `sidebar.panellist` and `shell.overlay` slots, the reading model and the
+  `userQuestions` remote) is unchanged in 0.3.x. This release line no longer loads on
+  DSH 0.2.x.
+
 ## [0.9.0] — 2026-11-18
 
 ### Changed
